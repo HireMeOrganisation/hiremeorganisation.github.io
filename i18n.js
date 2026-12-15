@@ -94,7 +94,6 @@ window.HIREME_I18N = {
       backToTop: "Back to top ↑",
     },
     ui: {
-      signIn: "Sign In",
       changeLanguage: "Change language",
       languageMenu: "Language",
       toggleTheme: "Toggle color theme",
@@ -196,7 +195,6 @@ window.HIREME_I18N = {
       backToTop: "Nach oben ↑",
     },
     ui: {
-      signIn: "Anmelden",
       changeLanguage: "Sprache ändern",
       languageMenu: "Sprache",
       toggleTheme: "Farbschema wechseln",
@@ -298,7 +296,6 @@ window.HIREME_I18N = {
       backToTop: "Do góry ↑",
     },
     ui: {
-      signIn: "Zaloguj się",
       changeLanguage: "Zmień język",
       languageMenu: "Język",
       toggleTheme: "Przełącz motyw kolorystyczny",

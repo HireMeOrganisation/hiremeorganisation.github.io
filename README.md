@@ -36,9 +36,8 @@ python3 -m http.server 8080
 - **Theme:** Light and dark palettes match `src/themes.ts` in the frontend.
   The choice is saved under `localStorage["mui-mode"]`; without a saved choice
   the page follows `prefers-color-scheme`.
-- **App links:** `Sign In` and `Get started` point to
-  `https://hireme.anims.club/login`. Update those `href` values in `index.html`
-  if the hosted app moves.
+- **App link:** `Get started` points to `https://hireme.anims.club/login`.
+  Update that `href` value in `index.html` if the hosted app moves.
 - **Accessibility:** Sticky header, keyboard-operable language menu, focus
   styles, skip link, localized labels/alt text and reduced-motion support.
 
