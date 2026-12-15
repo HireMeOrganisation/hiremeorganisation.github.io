@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hire Me!</title>
+    <meta
+      name="description"
+      content="Employers use software to filter you out. HireMe! writes a CV for each job, keeps track of where you applied and collects the replies."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("mui-mode");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia &&
+                  window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          // localStorage can be unavailable (private mode, blocked cookies).
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="i18n.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main" data-i18n="ui.skipToContent"
+      >Skip to content</a
+    >
+
+    <header class="app-bar">
+      <div class="app-bar__inner">
+        <a class="brand" href="./">
+          <img
+            class="brand__logo"
+            src="assets/logo.png"
+            alt=""
+            width="56"
+            height="56"
+          />
+          <span class="brand__name">HIRE ME!</span>
+        </a>
+
+        <div class="app-bar__actions">
+          <a
+            class="btn btn--signin"
+            href="https://hireme.anims.club/login"
+            data-i18n="ui.signIn"
+            >Sign In</a
+          >
+
+          <div class="language-switcher">
+            <button
+              class="icon-btn"
+              id="language-button"
+              type="button"
+              aria-label="Change language"
+              title="Change language"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="language-menu"
+              data-i18n-aria-label="ui.changeLanguage"
+              data-i18n-title="ui.changeLanguage"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2m6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56m2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8M12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96M14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2m.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2z"
+                />
+              </svg>
+            </button>
+            <div
+              class="menu"
+              id="language-menu"
+              role="menu"
+              aria-label="Language"
+              data-i18n-aria-label="ui.languageMenu"
+              hidden
+            >
+              <button
+                class="menu__item"
+                type="button"
+                role="menuitemradio"
+                aria-checked="true"
+                data-lang="en"
+              >
+                English
+              </button>
+              <button
+                class="menu__item"
+                type="button"
+                role="menuitemradio"
+                aria-checked="false"
+                data-lang="de"
+              >
+                Deutsch
+              </button>
+              <button
+                class="menu__item"
+                type="button"
+                role="menuitemradio"
+                aria-checked="false"
+                data-lang="pl"
+              >
+                Polski
+              </button>
+            </div>
+          </div>
+
+          <button
+            class="icon-btn"
+            id="theme-button"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+            data-i18n-aria-label="ui.toggleTheme"
+            data-i18n-title="ui.toggleTheme"
+          >
+            <svg
+              class="icon icon-sun"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"
+              />
+            </svg>
+            <svg
+              class="icon icon-moon"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page" id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 class="hero__title" id="hero-title">
+          <span data-i18n="home.hero.titleLine1">Fight fire</span>
+          <span class="accent" data-i18n="home.hero.titleAccent"
+            >with fire.</span
+          >
+        </h1>
+        <div class="hero__body">
+          <p class="hero__subtitle" data-i18n="home.hero.subtitle">
+            Employers use software to filter you out. HireMe! writes a CV for
+            each job, keeps track of where you applied and collects the replies.
+          </p>
+          <p class="hero__note" data-i18n="home.hero.selfHosted">
+            It's open source, and you run it on your own server.
+          </p>
+          <a
+            class="btn btn--primary hero__cta"
+            href="https://hireme.anims.club/login"
+            data-i18n="home.hero.getStarted"
+            >Get started</a
+          >
+        </div>
+      </section>
+
+      <section class="section split" aria-labelledby="step-profile-title">
+        <div>
+          <h2
+            class="section__title"
+            id="step-profile-title"
+            data-i18n="home.steps.profile.title"
+          >
+            Set up your profile once
+          </h2>
+          <p class="section__text" data-i18n="home.steps.profile.paragraph1">
+            Import a CV you already have (PDF, TXT, Markdown, HTML or ZIP), then
+            edit it by chatting with the AI. If a rewrite is worse, undo it.
+          </p>
+          <p class="section__text" data-i18n="home.steps.profile.paragraph2">
+            Each candidate gets their own Space with its own forwarding address.
+            Forward employer emails there and they're linked to the matching
+            application.
+          </p>
+        </div>
+        <img
+          class="showcase"
+          src="assets/showcase-spaces-mailbox.jpg"
+          alt="A candidate Space with the AI profile editor and mailbox"
+          data-i18n-alt="home.steps.profile.imageAlt"
+          loading="lazy"
+          width="1344"
+          height="756"
+        />
+      </section>
+
+      <section class="section split" aria-labelledby="step-job-title">
+        <div>
+          <h2
+            class="section__title"
+            id="step-job-title"
+            data-i18n="home.steps.job.title"
+          >
+            Paste in the job
+          </h2>
+          <p class="section__text" data-i18n="home.steps.job.paragraph1">
+            Give it a link, a screenshot from your clipboard or a file. HireMe!
+            reads the listing and fills in the application for you.
+          </p>
+          <p class="section__text" data-i18n="home.steps.job.paragraph2">
+            Status, salary and recruiter contact stay together, from draft
+            through applied and interviewing to offer.
+          </p>
+        </div>
+        <img
+          class="showcase"
+          src="assets/showcase-cv-tracker.jpg"
+          alt="The CV tracker and job listing importer"
+          data-i18n-alt="home.steps.job.imageAlt"
+          loading="lazy"
+          width="1344"
+          height="756"
+        />
+      </section>
+
+      <section class="section split" aria-labelledby="step-cv-title">
+        <div>
+          <h2
+            class="section__title"
+            id="step-cv-title"
+            data-i18n="home.steps.cv.title"
+          >
+            Get a CV written for that employer
+          </h2>
+          <p class="section__text" data-i18n="home.steps.cv.paragraph1">
+            A larger model plans what to emphasise and how the page should look.
+            A faster one builds it. You can also use only the fast one while you
+            iterate.
+          </p>
+          <p class="section__text" data-i18n="home.steps.cv.paragraph2">
+            You get an A4 PDF that applicant tracking systems can read, based on
+            your real experience. Every version is kept.
+          </p>
+        </div>
+        <img
+          class="showcase"
+          src="assets/showcase-cv-pipeline.jpg"
+          alt="The two-model CV generation pipeline"
+          data-i18n-alt="home.steps.cv.imageAlt"
+          loading="lazy"
+          width="1344"
+          height="756"
+        />
+      </section>
+
+      <section class="section split" aria-labelledby="details-title">
+        <h2
+          class="section__title"
+          id="details-title"
+          data-i18n="home.details.title"
+        >
+          Running it yourself
+        </h2>
+        <dl class="details">
+          <div>
+            <dt data-i18n="home.details.ai.term">Your choice of AI</dt>
+            <dd data-i18n="home.details.ai.text">
+              OpenAI-compatible APIs (OpenAI, OpenRouter, Ollama, LiteLLM),
+              OpenCode Go in both OpenAI and Anthropic formats, or Antigravity's
+              local agy CLI.
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="home.details.agentic.term">Agentic tools</dt>
+            <dd data-i18n="home.details.agentic.text">
+              OpenCode Go models can page through PDFs, search ZIPs, fetch job
+              links and check their own JSON and CV HTML over several turns.
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="home.details.sharedSpaces.term">Shared Spaces</dt>
+            <dd data-i18n="home.details.sharedSpaces.text">
+              Owners and Mods can share a Space. Administration (all Spaces,
+              users, Hangfire and app settings) is for Ops only.
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="home.details.backgroundJobs.term">
+              Background jobs
+            </dt>
+            <dd data-i18n="home.details.backgroundJobs.text">
+              Hangfire, backed by PostgreSQL, runs CV generation and inbox sync.
+              Ops can inspect it in the built-in dashboard.
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="home.details.security.term">Security</dt>
+            <dd data-i18n="home.details.security.text">
+              API keys and mail credentials never leave the backend. Argon2
+              hashing, RSA-signed tokens, user bans and optional Turnstile.
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="home.details.browserSettings.term">
+              Settings in the browser
+            </dt>
+            <dd data-i18n="home.details.browserSettings.text">
+              Discover and test models, switch between them, set upload limits
+              and turn profile chat on or off.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section split" aria-labelledby="source-title">
+        <div>
+          <h2
+            class="section__title"
+            id="source-title"
+            data-i18n="home.source.title"
+          >
+            Source code
+          </h2>
+          <p class="section__text" data-i18n-html="home.source.description">
+            Managed by
+            <a
+              class="inline-link"
+              href="https://github.com/HireMeOrganisation"
+              target="_blank"
+              rel="noopener noreferrer"
+              >HireMeOrganisation</a
+            >. Both repositories are public on GitHub with setup guides, mail
+            routing config and AI provider docs.
+          </p>
+        </div>
+
+        <div class="repo-grid">
+          <a
+            class="repo-card"
+            href="https://github.com/HireMeOrganisation/HireMe-Frontend"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <div class="repo-card__top">
+                <span class="repo-card__owner">
+                  <svg
+                    class="repo-card__github"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M12 1.27a11 11 0 00-3.48 21.46c.55.09.73-.28.73-.55v-1.84c-3.03.64-3.67-1.46-3.67-1.46-.55-1.29-1.28-1.65-1.28-1.65-.92-.65.1-.65.1-.65 1.1 0 1.73 1.1 1.73 1.1.92 1.65 2.57 1.2 3.21.92a2 2 0 01.64-1.47c-2.47-.27-5.04-1.19-5.04-5.5 0-1.1.46-2.1 1.2-2.84a3.76 3.76 0 010-2.93s.91-.28 3.11 1.1c1.8-.49 3.7-.49 5.5 0 2.1-1.38 3.02-1.1 3.02-1.1a3.76 3.76 0 010 2.93c.83.74 1.2 1.74 1.2 2.94 0 4.21-2.57 5.13-5.04 5.4.45.37.82.92.82 2.02v3.03c0 .27.1.64.73.55A11 11 0 0012 1.27"
+                    />
+                  </svg>
+                  <span class="repo-card__owner-name">HireMeOrganisation</span>
+                </span>
+                <span class="repo-card__arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="repo-card__name">HireMe-Frontend</h3>
+              <p class="repo-card__text" data-i18n="home.source.frontend.text">
+                The web app you're looking at.
+              </p>
+            </div>
+            <p class="repo-card__stack" data-i18n="home.source.frontend.stack">
+              React 19 · TypeScript · Vite · Material UI 9 · Zustand ·
+              OpenAPI-TS
+            </p>
+          </a>
+
+          <a
+            class="repo-card"
+            href="https://github.com/HireMeOrganisation/HireMe-Backend"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <div class="repo-card__top">
+                <span class="repo-card__owner">
+                  <svg
+                    class="repo-card__github"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M12 1.27a11 11 0 00-3.48 21.46c.55.09.73-.28.73-.55v-1.84c-3.03.64-3.67-1.46-3.67-1.46-.55-1.29-1.28-1.65-1.28-1.65-.92-.65.1-.65.1-.65 1.1 0 1.73 1.1 1.73 1.1.92 1.65 2.57 1.2 3.21.92a2 2 0 01.64-1.47c-2.47-.27-5.04-1.19-5.04-5.5 0-1.1.46-2.1 1.2-2.84a3.76 3.76 0 010-2.93s.91-.28 3.11 1.1c1.8-.49 3.7-.49 5.5 0 2.1-1.38 3.02-1.1 3.02-1.1a3.76 3.76 0 010 2.93c.83.74 1.2 1.74 1.2 2.94 0 4.21-2.57 5.13-5.04 5.4.45.37.82.92.82 2.02v3.03c0 .27.1.64.73.55A11 11 0 0012 1.27"
+                    />
+                  </svg>
+                  <span class="repo-card__owner-name">HireMeOrganisation</span>
+                </span>
+                <span class="repo-card__arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="repo-card__name">HireMe-Backend</h3>
+              <p class="repo-card__text" data-i18n="home.source.backend.text">
+                The API and background workers.
+              </p>
+            </div>
+            <p class="repo-card__stack" data-i18n="home.source.backend.stack">
+              .NET 10 · PostgreSQL · Hangfire · Playwright · MailKit
+            </p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section split" aria-labelledby="license-title">
+        <div>
+          <h2
+            class="section__title"
+            id="license-title"
+            data-i18n="home.license.title"
+          >
+            License
+          </h2>
+          <p class="section__text" data-i18n="home.license.description">
+            HireMe! is free software. You can run, inspect and improve it. If
+            you offer a modified version to others over a network, you must
+            publish your changes under the same license.
+          </p>
+        </div>
+
+        <div class="license-card">
+          <p class="license-card__name" data-i18n="home.license.name">
+            GNU Affero General Public License v3.0
+          </p>
+          <p class="license-card__summary" data-i18n="home.license.summary">
+            The full license text is in the LICENSE file in both repositories.
+          </p>
+          <p class="license-card__copyright" data-i18n="home.license.copyright">
+            Copyright © 2026 HireMeOrganisation
+          </p>
+          <div class="license-links">
+            <a
+              class="text-link"
+              href="https://www.gnu.org/licenses/agpl-3.0.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="home.license.read">Read the license</span> ↗
+            </a>
+            <a
+              class="text-link"
+              href="https://github.com/HireMeOrganisation/HireMe-Frontend/blob/master/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="home.license.viewFile">View LICENSE</span> ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="footer__text" data-i18n="home.footer">
+          © 2026 HireMeOrganisation — Job hunting on your own terms.
+        </p>
+        <a class="footer__top" href="#top" data-i18n="home.backToTop"
+          >Back to top ↑</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
